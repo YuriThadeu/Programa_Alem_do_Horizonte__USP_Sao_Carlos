@@ -1,0 +1,16 @@
+# Imagens de sistema operacional (nunca commitar, sao muito grandes)
+*.img
+*.img.xz
+*.img.gz
+*.iso
+*.zip
+
+# Logs de instalacao gerados nos aparelhos
+*.log
+instalacao*.txt
+
+# Artefatos de sistema operacional
+Thumbs.db
+Desktop.ini
+.DS_Store
+'System Volume Information'/

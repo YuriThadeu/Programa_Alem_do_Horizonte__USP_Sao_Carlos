@@ -1,0 +1,47 @@
+# Exemplo de arquivo BOOT_EMMC/armbianEnv.txt
+# Créditos do template: Devmfc (comunidade EducaBox/Armbian)
+#
+# Copie o conteúdo abaixo para um arquivo chamado "armbianEnv.txt" na raiz
+# do pendrive/SD (etapa 4) e, depois, edite novamente o arquivo equivalente
+# dentro da partição BOOT_EMMC ao migrar para a memória interna (etapa 5).
+
+extraargs=earlycon rootflags=data=writeback rw no_console_suspend consoleblank=0 fsck.fix=yes fsck.repair=yes net.ifnames=0
+bootlogo=false
+verbosity=7
+usbstoragequirks=0x2537:0x1066:u,0x2537:0x1068:u
+console=both
+
+# Atenção para Boxes S905X2 descomente a linha abaixo
+#fdtfile=meson-g12a-sei510.dtb
+
+# Atenção para Boxes S905X3 (caso da BTV11) descomente a linha abaixo
+fdtfile=amlogic/meson-sm1-sei610.dtb
+
+# Raiz do sistema. Duas formas validas:
+#   rootdev=/dev/mmcblk2p2                 (eMMC - mais simples e recomendado)
+#   rootdev=UUID=<uuid da particao raiz>   (obtenha com "sudo blkid")
+# Ao instalar na eMMC, confira SEMPRE este valor apos rodar o install-aml.sh:
+# e comum o script deixar aqui o UUID do pendrive, o que faz a caixa travar
+# na inicializacao sem exibir erro. Veja docs/07-troubleshooting.md
+rootdev=UUID=92139c84-3871-41d7-a3f2-e8a943cbfa87
+
+# Habilite SOMENTE para SoCs gxbb (S905) / gxl (S905X/L/W) para criar um
+# cabeçalho u-boot falso. NÃO se aplica ao S905X3 (SM1) da BTV11.
+#soc_fixup=gxl-
+
+# ---------------------------------------------------------------
+# ATENCAO: a linha abaixo NAO pertence ao armbianEnv.txt.
+# Ela e a sintaxe do arquivo /extlinux/extlinux.conf e esta aqui
+# apenas como referencia. Nao copie esta linha para o armbianEnv.txt,
+# porque ela conflita com o rootdev= definido acima.
+#
+# APPEND root=LABEL=ROOT_EMMC rootflags=data=writeback rw console=ttyAML0,115200n8 console=tty0 no_console_suspend consoleblank=0 fsck.fix=yes fsck.repair=yes net.ifnames=0
+# ---------------------------------------------------------------
+
+# ---------------------------------------------------------------
+# Tabela de referência de DTBs por modelo (Amlogic)
+# ---------------------------------------------------------------
+# Amlogic S905    | meson-gxl-s905x-p212.dtb
+# Amlogic S905W   | meson-gxl-s905w-p281.dtb
+# Amlogic S905X2  | meson-g12a-sei510.dtb   (familia g12a)
+# Amlogic S905X3  | meson-sm1-sei610.dtb    (familia sm1) <- BTV11 (este projeto)
