@@ -2,9 +2,9 @@
 
 # 8. Batocera: console de jogos retrô
 
-O **Batocera Linux** é uma distribuição especializada em emulação de jogos clássicos, com interface própria pensada para navegação por controle. No contexto deste projeto, ele foi instalado em parte das TV Boxes com um objetivo específico: **atratividade nas atividades de divulgação científica**.
+O **Batocera Linux** é uma distribuição especializada em emulação de jogos clássicos, com interface própria pensada para navegação por controle. No projeto, a ideia era usá-lo para dar **atratividade às atividades de divulgação científica**. Na BTV11, porém, a compatibilidade foi **baixa**: o carregamento dos jogos demora muito, e o uso se mostrou pouco viável ([seção 8.6](#86-resultado-do-teste-na-btv11)).
 
-Nas visitas do projeto Engenharia nas Escolas, um aparelho rodando jogos de 8 e 16 bits atrai a atenção dos estudantes de forma que uma área de trabalho com editor de textos não atrai. A partir daí é possível conduzir a conversa para os temas que interessam: o que é um sistema embarcado, o que aconteceu com aquele aparelho antes de chegar ali, e por que faz diferença reaproveitá-lo em vez de destruí-lo.
+A motivação é que, em visitas como as do projeto Engenharia nas Escolas, um aparelho rodando jogos clássicos atrai a atenção dos estudantes de forma que uma área de trabalho com editor de textos não atrai. A partir daí seria possível conduzir a conversa para os temas que interessam: o que é um sistema embarcado, o que aconteceu com aquele aparelho antes de chegar ali, e por que faz diferença reaproveitá-lo em vez de destruí-lo.
 
 ## 8.1. Quando usar o Batocera
 
@@ -12,7 +12,7 @@ Nas visitas do projeto Engenharia nas Escolas, um aparelho rodando jogos de 8 e 
 |---|---|
 | Sala de aula, produção de trabalhos escolares | EducaBox |
 | Ensino de Linux, programação, servidores, nós de rede | Armbian |
-| Feiras, visitas, atividades de divulgação | **Batocera** |
+| Feiras, visitas, atividades de divulgação | **Batocera**, depois de testar o desempenho no aparelho (na BTV11 a compatibilidade foi baixa) |
 
 O Batocera não é voltado a tarefas de produtividade. Não faz sentido instalá-lo em aparelhos destinados a laboratório de informática escolar.
 
@@ -65,22 +65,17 @@ Depois de copiar as ROMs, atualize a lista de jogos pela própria interface, no 
 
 > **Uso legal do conteúdo.** Distribuir ROMs de jogos comerciais é ilegal, e este repositório não fornece nem indica onde obtê-las. Em atividades institucionais, utilize apenas jogos *homebrew*, títulos de domínio público, ou cópias de mídias das quais a instituição detenha os originais. Existem coletâneas de jogos livres publicadas pela própria comunidade do Batocera, adequadas a uso educacional. Este cuidado é especialmente relevante em um projeto que existe justamente para dar destinação legal a equipamentos apreendidos por violação de direitos autorais.
 
-## 8.6. Desempenho observado no BTV11
+## 8.6. Resultado do teste na BTV11
 
-Os testes conduzidos no projeto indicaram:
+O teste no projeto se limitou a instalar o Batocera e carregar jogos de consoles da Nintendo. O sistema instala e inicia, mas **o carregamento dos jogos demora muito**, e o tempo de espera torna o uso pouco viável. Por isso, a compatibilidade do Batocera com a BTV11 foi considerada **baixa**, a menor entre os três sistemas do projeto (a comparação está em [1. Apresentação do projeto](01-apresentacao.md#compatibilidade-com-a-btv11)).
 
-- Jogos de 8 e 16 bits (NES, SNES, Mega Drive) com carregamento praticamente instantâneo e execução fluida.
-- Títulos de PlayStation 1 com taxa de quadros estável.
-- Alta compatibilidade com as ROMs testadas.
-- Interface responsiva na navegação por controle.
-
-O desempenho gráfico é o ponto forte do aparelho nessa aplicação, o que é coerente com sua origem: trata-se de hardware projetado para decodificação de vídeo.
+Jogos de outros consoles não foram testados. Antes de levar o Batocera para uma atividade, teste o carregamento dos jogos no próprio aparelho, com antecedência. Testar outros modelos de TV Box é uma das propostas futuras do projeto.
 
 ## 8.7. Instalação na memória interna
 
 O procedimento de migração para a eMMC é o mesmo descrito em [5. Configurações Básicas](05-configuracoes-basicas.md), incluindo as mesmas armadilhas.
 
-Vale a mesma ressalva: em parte das unidades a inicialização pela memória interna não funciona, e a solução adotada pelo projeto é o cartão microSD permanente. Para o Batocera essa solução é ainda mais conveniente, já que permite manter cartões distintos e converter o mesmo aparelho de estação de trabalho em console de jogos apenas trocando o cartão, conforme a atividade prevista.
+Vale a mesma ressalva: na BTV11 do projeto a inicialização pela memória interna não funcionou, e o aparelho sempre precisou do cartão microSD para dar o boot. A solução adotada pelo projeto é o cartão microSD permanente. Para o Batocera essa solução é ainda mais conveniente, já que permite manter cartões distintos e converter o mesmo aparelho de estação de trabalho em console de jogos apenas trocando o cartão, conforme a atividade prevista.
 
 ---
 

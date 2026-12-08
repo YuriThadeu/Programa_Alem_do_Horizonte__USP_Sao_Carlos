@@ -19,11 +19,13 @@ O **Programa Além do Horizonte** é uma iniciativa da Receita Federal, em parce
 
 Na USP São Carlos, o programa é executado como projeto de extensão na Escola de Engenharia de São Carlos (EESC-USP). Este repositório documenta, em formato de tutorial, o processo de descaracterização e de instalação de sistemas operacionais Linux nesses dispositivos:
 
-| Sistema | Objetivo | Público-alvo |
-|---|---|---|
-| **[Armbian](https://www.armbian.com/)** | Uso geral, servidores e programação | Estudantes e entusiastas de eletrônica/computação |
-| **[EducaBox](https://github.com/educabox/educabox)** | Ambiente escolar pronto para uso | Escolas públicas e projetos de inclusão digital |
-| **[Batocera](https://batocera.org/download)** | Emulação de jogos clássicos | Atividades de divulgação científica e extensão |
+| Sistema | Objetivo | Público-alvo | Compatibilidade na BTV11 |
+|---|---|---|---|
+| **[Armbian](https://www.armbian.com/)** | Uso geral, servidores e programação | Estudantes e entusiastas de eletrônica/computação | Média |
+| **[EducaBox](https://github.com/educabox/educabox)** | Ambiente escolar pronto para uso | Escolas públicas e projetos de inclusão digital | Alta |
+| **[Batocera](https://batocera.org/download)** | Emulação de jogos clássicos | Atividades de divulgação científica e extensão | Baixa |
+
+**Compatibilidade com a BTV11.** O EducaBox foi o sistema que melhor funcionou no aparelho: abre os aplicativos com velocidade um pouco melhor e permite acessar a internet de forma conservadora, sem muitas abas abertas ao mesmo tempo. O Armbian instala e roda, mas fica bem lento. O Batocera foi testado só na instalação e com jogos de consoles da Nintendo, e o carregamento dos jogos demora tanto que o uso se mostrou pouco viável. Detalhes em [1. Apresentação do projeto](docs/01-apresentacao.md#compatibilidade-com-a-btv11).
 
 <details>
 <summary><strong>Como são as áreas de trabalho do Armbian e do EducaBox (imagens de terceiros)</strong></summary>
@@ -97,7 +99,7 @@ Arquivos auxiliares:
 
 ## Observação importante sobre a inicialização
 
-A etapa de instalação na memória interna (eMMC) **não funciona em todas as unidades**. Durante o desenvolvimento deste material, uma das BTV11 do projeto completou todo o procedimento com todas as verificações aprovadas, incluindo a gravação do u-boot confirmada por MD5, e ainda assim não iniciou sem a mídia externa.
+Na BTV11 usada no projeto, **não foi possível instalar o sistema para iniciar direto da memória interna (eMMC)**: o aparelho sempre precisou de um cartão microSD para dar o boot e carregar o sistema. A unidade completou todo o procedimento de instalação com todas as verificações aprovadas, incluindo a gravação do u-boot confirmada por MD5, e ainda assim não iniciou sem a mídia externa. Em outros modelos de TV Box a instalação direta na memória interna é possível, mas o projeto só teve acesso ao modelo BTV11.
 
 A causa provável é o bloqueio de escrita nas partições de hardware da eMMC (`mmcblk2boot0` e `mmcblk2boot1`), onde os SoCs Amlogic costumam ler o bootloader. Nesses casos, a recomendação do projeto é **manter um cartão microSD de 16 GB permanentemente instalado no aparelho** como mídia de inicialização. A solução é confiável, de baixo custo e simplifica a manutenção em ambiente escolar.
 
@@ -110,16 +112,23 @@ O que já foi feito:
 - Procedimento completo de gravação, boot e instalação documentado e testado na BTV11 com Armbian e EducaBox.
 - Armbian e EducaBox testados como servidor de arquivos na rede local (SSH com PuTTY e FTP com FileZilla) e com acesso remoto gráfico pelo AnyDesk.
 - EducaBox testado em uso escolar básico: navegação na internet, LibreOffice e programação em Python pelo terminal.
-- Batocera preparado para as atividades do Engenharia nas Escolas (EnE), do ramo estudantil IEEE USP São Carlos.
+- Compatibilidade dos sistemas avaliada na BTV11: alta no EducaBox, média no Armbian e baixa no Batocera.
+- Batocera instalado e testado com jogos de consoles da Nintendo. O carregamento dos jogos é muito lento, e por isso o uso na BTV11 se mostrou pouco viável.
 - Apresentação do projeto pelo EnE na Escola Estadual Fúlvio Morganti, em Ibaté-SP, em 18 de setembro de 2026, para cerca de 40 estudantes, com a TV Box rodando o EducaBox e o LibreOffice.
 - Falha de boot pela eMMC investigada, documentada e contornada com o microSD permanente.
 - Projeto transferido ao grupo Egrégora, do IEEE USP São Carlos, que usa esta documentação como base. Em 2026, o grupo configurou o acesso remoto em rede via Tailscale e estudou Assembly ARM, com continuidade prevista para 2027 ([resumo do Egrégora](docs/09-projetos-e-aplicacoes.md#92-o-projeto-egrégora-em-2026)).
 - Destino definido para os aparelhos descaracterizados: uso nos grupos Egrégora e AMA, ambos do IEEE USP São Carlos ([sobre o AMA](docs/09-projetos-e-aplicacoes.md#93-o-grupo-ama)).
 
+Próximos passos:
+
+- Os grupos Egrégora e AMA vão instalar nas TV Boxes uma versão do sistema sem interface gráfica, para deixar o aparelho mais otimizado para as aplicações deles. Para esse tipo de uso, a TV Box também se mostra promissora ([seção 9.3](docs/09-projetos-e-aplicacoes.md#93-o-grupo-ama)).
+- Testar outros modelos de TV Box. O projeto só teve acesso à BTV11, e em outros modelos a instalação direta na memória interna é possível.
+
 ## Conclusões do projeto
 
-- **Computadores de placa única para projetos na universidade e na comunidade.** Depois de descaracterizada, a TV Box passa a funcionar como um computador de placa única (SBC, do inglês *single-board computer*), da mesma categoria da Raspberry Pi: um aparelho pequeno e barato que roda um Linux completo. No projeto, a mesma BTV11 serviu como estação de estudo, servidor de arquivos, console de jogos e base para um *cluster*. Por essa versatilidade, o projeto conclui que vale divulgar o uso de SBCs no desenvolvimento de projetos dentro da universidade, como já fazem os grupos Egrégora e AMA, e em ações com a comunidade.
+- **Computadores de placa única para projetos na universidade e na comunidade.** Depois de descaracterizada, a TV Box passa a funcionar como um computador de placa única (SBC, do inglês *single-board computer*), da mesma categoria da Raspberry Pi: um aparelho pequeno e barato que roda um Linux completo. No projeto, a mesma BTV11 serviu como estação de estudo, servidor de arquivos e base para um *cluster*. Por essa versatilidade, o projeto conclui que vale divulgar o uso de SBCs no desenvolvimento de projetos dentro da universidade, como já fazem os grupos Egrégora e AMA, e em ações com a comunidade.
 - **Reaproveitamento de hardware para educação e extensão.** Equipamentos apreendidos, que antes seriam destruídos, e equipamentos em desuso podem virar ferramentas de ensino e de extensão à comunidade. O reaproveitamento reduz o descarte de lixo eletrônico e amplia, com custo baixo, o acesso a computadores em escolas e projetos sociais. Este repositório documenta o processo para que outras instituições possam repeti-lo.
+- **O uso define o sistema.** Com interface gráfica, a BTV11 atende ao uso escolar básico com o EducaBox, o sistema de maior compatibilidade; o Armbian fica lento, e o Batocera não se mostrou viável para jogos. Sem interface gráfica, como os grupos Egrégora e AMA vão usá-la, a TV Box se mostra promissora para aplicações dedicadas.
 
 ## Relatórios do projeto
 

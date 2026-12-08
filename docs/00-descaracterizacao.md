@@ -78,7 +78,7 @@ A instalação do sistema Linux **reparticiona e reformata integralmente a memó
 
 ### Etapa E: preparação para destinação
 
-Neste projeto, as unidades descaracterizadas são destinadas ao uso em dois grupos do IEEE USP São Carlos: o **Egrégora**, que monta um *cluster* de TV Boxes, e o **AMA**, que desenvolve uma gatoeira inteligente com visão computacional. Os dois estão descritos em [9. Projetos e aplicações](09-projetos-e-aplicacoes.md#92-o-projeto-egrégora-em-2026).
+Neste projeto, as unidades descaracterizadas são destinadas ao uso em dois grupos do IEEE USP São Carlos: o **Egrégora**, que monta um *cluster* de TV Boxes, e o **AMA**, que desenvolve uma gatoeira inteligente com visão computacional. Os dois estão descritos em [9. Projetos e aplicações](09-projetos-e-aplicacoes.md#92-o-projeto-egrégora-em-2026). Os dois grupos vão instalar uma versão do sistema sem interface gráfica, para deixar o aparelho mais otimizado para as aplicações deles ([seção 9.3](09-projetos-e-aplicacoes.md#93-o-grupo-ama)).
 
 - Instalar o sistema adequado ao uso pretendido ([1. Apresentação](01-apresentacao.md) compara as opções).
 - Executar o checklist de verificação de [5. Configurações Básicas](05-configuracoes-basicas.md).

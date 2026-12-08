@@ -4,6 +4,8 @@
 
 Nesta etapa o sistema (Armbian ou EducaBox) já está rodando **a partir do pendrive**. O objetivo agora é configurar o usuário inicial e migrar a instalação para a memória interna (eMMC) da TV Box, para que ela ligue sozinha, sem depender da mídia externa.
 
+> **Na BTV11 do projeto, a instalação na eMMC não funcionou.** Mesmo com todas as verificações aprovadas, o aparelho só iniciou com o cartão microSD ([estudo de caso](07-troubleshooting.md#77-estudo-de-caso-btv11-que-não-inicia-pela-emmc)). O procedimento continua documentado para quem trabalhar com outras unidades ou outros modelos de TV Box. Se a sua caixa também não iniciar pela eMMC, use o [cartão microSD permanente](07-troubleshooting.md#78-solução-recomendada-cartão-microsd-permanente).
+
 > **Leia antes de começar.** Este procedimento tem quatro armadilhas que fazem a instalação falhar de forma silenciosa, sem mensagem de erro. Elas estão sinalizadas ao longo do texto com o marcador **⚠** e detalhadas em [7. Solução de Problemas](07-troubleshooting.md). Pular essas verificações custa horas de retrabalho.
 
 ## 5.1. Primeira inicialização

@@ -11,7 +11,7 @@ As etapas anteriores transformam a TV Box em um minicomputador Linux. Esta pági
 | Servidor de arquivos na rede local | Armbian / EducaBox | Acesso por SSH com o PuTTY e transferência de arquivos por FTP com o FileZilla, com ajustes de firewall. A rede cabeada foi preferida porque o Wi-Fi se mostrou lento. | [6. Acesso remoto](06-acesso-remoto.md) |
 | Acesso remoto gráfico | Armbian | Controle da área de trabalho pelo AnyDesk a partir de outro computador. | — |
 | Uso escolar básico | EducaBox | Navegação com o Firefox, planilhas e textos no LibreOffice e primeiros programas em Python pelo terminal. | Esta página |
-| Console de jogos retrô | Batocera | Jogos de 8 e 16 bits em atividades de divulgação do Engenharia nas Escolas (EnE). | [8. Batocera](08-batocera.md) |
+| Console de jogos retrô | Batocera | Instalação e teste com jogos de consoles da Nintendo. O carregamento dos jogos demorou muito, e a compatibilidade com a BTV11 ficou baixa. | [8. Batocera](08-batocera.md#86-resultado-do-teste-na-btv11) |
 | Continuidade no Egrégora | Armbian | O projeto foi transferido ao grupo Egrégora, do ramo estudantil IEEE USP São Carlos, que usa a documentação deste repositório como base. Em 2026, o grupo configurou o acesso remoto em rede via Tailscale e estudou Assembly ARM. | [Seção 9.2](#92-o-projeto-egrégora-em-2026) |
 
 ![LibreOffice Calc aberto no EducaBox em uma BTV11 do projeto](../images/09-educabox-libreoffice.jpg)
@@ -36,6 +36,8 @@ O AMA desenvolve conhecimento e tecnologia para ajudar grupos de animais. O proj
 
 Segundo o relatório do grupo de 2026, o primeiro semestre foi dedicado a idealizar o projeto, revisar o código de identificação dos gatos e modelar a gatoeira em 3D. No segundo semestre, em 7 reuniões, o grupo definiu a mecânica da parte central do comedouro, que será impressa em 3D com filamento PLA, e a posição das câmeras, o que levou a uma estrutura mais robusta para resistir aos ataques dos gatos. Para 2027, estão previstos a compra do hardware de processamento, das câmeras e do circuito que aciona a gatoeira e libera a comida, o primeiro protótipo e os testes em campo.
 
+**Uso sem interface gráfica nos dois grupos.** O Egrégora e o AMA vão instalar nas TV Boxes uma versão do sistema sem interface gráfica, para deixar o aparelho mais otimizado para as aplicações deles. A escolha combina com o que o projeto observou: com interface gráfica, mesmo o EducaBox, o sistema de maior compatibilidade, pede uso conservador, e o Armbian fica bem lento ([comparação](01-apresentacao.md#compatibilidade-com-a-btv11)). Para esse tipo de uso, a TV Box também se mostra promissora. Este tutorial usa as imagens com interface gráfica e não cobre a versão sem ela.
+
 ## 9.4. O que já vem no EducaBox
 
 A imagem do EducaBox chega pronta para uso em sala de aula, sem instalar nada. Segundo o [repositório oficial](https://github.com/educabox/educabox), ela traz:
@@ -46,7 +48,7 @@ A imagem do EducaBox chega pronta para uso em sala de aula, sem instalar nada. S
 - Explorador de arquivos, bloco de notas, visualizador de imagens e visualizador de PDF
 - Terminal (Terminator)
 
-Para uso escolar comum, isso basta. Antes de instalar outros programas, confira se eles cabem na memória da BTV11 (2 GB de RAM na maioria das unidades): abrir muitos programas ao mesmo tempo deixa o sistema lento.
+Para uso escolar comum, isso basta. Dos três sistemas testados, o EducaBox foi o de maior compatibilidade com a BTV11: abre os aplicativos com velocidade um pouco melhor e permite acessar a internet de forma conservadora, sem muitas abas abertas ao mesmo tempo. Antes de instalar outros programas, confira se eles cabem na memória da BTV11 (2 GB de RAM na maioria das unidades): abrir muitos programas ao mesmo tempo deixa o sistema lento.
 
 ## 9.5. Software educacional para instalar
 
@@ -75,12 +77,12 @@ Programas que dependem de aceleração gráfica, como o Stellarium, podem ficar 
 
 ## 9.6. Ideias de projetos
 
-Ideias que aproveitam o que a TV Box já faz bem. Nenhuma delas foi implementada pelo projeto até agora.
+Ideias de uso para as TV Boxes. Nenhuma delas foi implementada pelo projeto até agora.
 
 - **Servidor de arquivos da escola.** Uma TV Box ligada ao roteador por cabo, com acesso por SSH ([etapa 6](06-acesso-remoto.md)), guarda materiais de aula acessíveis por toda a rede local.
 - **Laboratório de programação de baixo custo.** Várias TV Boxes com Thonny e o terminal, para aulas de Python e de Linux.
 - **Ponto de leitura de sensores (IoT).** A TV Box como central que recebe dados de sensores pela rede. Existe a pretensão de aplicar a ideia, no futuro, ao monitoramento em instituições de longa permanência para idosos (quedas, vazamento de gás, fumaça e horários de medicação), mas não há trabalho em andamento nessa frente.
-- **Console retrô em feiras e mostras.** O [Batocera](08-batocera.md) como porta de entrada para conversar sobre sistemas embarcados e reaproveitamento de hardware.
+- **Console retrô em feiras e mostras.** O [Batocera](08-batocera.md) como porta de entrada para conversar sobre sistemas embarcados e reaproveitamento de hardware. Na BTV11 o carregamento dos jogos foi muito lento, então a ideia depende de testar outros modelos de TV Box.
 - **Cluster didático.** Seguindo o exemplo do Egrégora, poucas TV Boxes em rede já bastam para demonstrar processamento distribuído.
 
 ## 9.7. Outras instituições e comunidade

@@ -180,7 +180,7 @@ Os dois códigos MD5 precisam ser **idênticos**. Se forem diferentes, a área d
 
 ## 7.7. Estudo de caso: BTV11 que não inicia pela eMMC
 
-Uma das unidades do projeto passou por todo o procedimento acima, com todas as verificações aprovadas, e ainda assim não iniciou pela memória interna.
+A BTV11 usada no projeto passou por todo o procedimento acima, com todas as verificações aprovadas, e ainda assim não iniciou pela memória interna: o aparelho sempre precisou de um cartão microSD para dar o boot e carregar o sistema. Em outros modelos de TV Box a instalação direta na memória interna é possível, mas o projeto só teve acesso ao modelo BTV11.
 
 <details>
 <summary><strong>Estado final verificado na unidade</strong></summary>
@@ -216,6 +216,8 @@ Este projeto não repetiu o teste em outra unidade, então a causa continua send
 
 - Se a segunda unidade iniciar pela eMMC, o procedimento está correto e a primeira é uma exceção de fábrica.
 - Se as duas se comportarem igual, a característica é do lote, e quem replicar o projeto com aparelhos da mesma origem deve planejar a solução da seção 7.8 desde o início.
+
+Testar outros modelos de TV Box, além da BTV11, é uma das propostas futuras do projeto.
 
 </details>
 
